@@ -1,0 +1,33 @@
+# Exercício 2  
+# Crie um programa que peça ao usuário para digitar duas palavras (strings) e compare-as 
+# utilizando os operadores >, <, ==, e !=. Exiba o resultado de cada comparação de maneira 
+# clara.
+
+palavra1 = input("Digite a primeira palavra: ")
+palavra2 = input("Digite a segunda palavra: ")
+
+print("\n--- Resultados das Comparações ---")
+
+# Testando o operador >
+if palavra1 > palavra2:
+    print(f"Operador (>): '{palavra1}' é maior que '{palavra2}' (vem depois na ordem alfabética).")
+else:
+    print(f"Operador (>): '{palavra1}' NÃO é maior que '{palavra2}'.")
+
+# Testando o operador <
+if palavra1 < palavra2:
+    print(f"Operador (<): '{palavra1}' é menor que '{palavra2}' (vem antes na ordem alfabética).")
+else:
+    print(f"Operador (<): '{palavra1}' NÃO é menor que '{palavra2}'.")
+
+# Testando o operador ==
+if palavra1 == palavra2:
+    print(f"Operador (==): '{palavra1}' é igual a '{palavra2}'.")
+else:
+    print(f"Operador (==): '{palavra1}' NÃO é igual a '{palavra2}'.")
+
+# Testando o operador !=
+if palavra1 != palavra2:
+    print(f"Operador (!=): '{palavra1}' é diferente de '{palavra2}'.")
+else:
+    print(f"Operador (!=): '{palavra1}' NÃO é diferente de '{palavra2}'.")
