@@ -15,50 +15,30 @@
 # Produto Esgotado: estoque atual = 0.
 # Apresentar a situação final do produto.
 
+print("-" * 30)
+print("|----controle de estoque ----|")
+print("-" * 30)
 
-print("---controle de estoque ---")
-
-
-
-produto=input("Digite o nome do produto :")
+produto=input("\nDigite o nome do produto :")
 
 vendas = []
-
 
 
 for i in range(4): 
 
-    quant = int(input(f"Digite a quantidade vendida no {i}º mês: "))
-    vendas.append(quant)
-
-media_vendas = sum(vendas) / len(vendas)
-
-
-
-
-
-
-
-
-
-
-
-# Solicita o nome do produto
-produto = input("Digite o nome do produto: ")
-
-# Lista para armazenar as vendas dos últimos 4 meses
-vendas = []
-
-# Recebe as quantidades vendidas nos 4 meses
-for i in range(1, 5):
-    qtd = int(input(f"Digite a quantidade vendida no {i}º mês: "))
-    vendas.append(qtd)
-
-# Calcula a média de vendas do período
-media_vendas = sum(vendas) / len(vendas)
+    quant = int(input(f"Digite a quantidade vendida no {i+1}º mês: "))
+    vendas.append(quant) # append add valor ao final do vetor telefone
 
 # Recebe a quantidade atual em estoque
+
 estoque_atual = int(input("Digite a quantidade atual em estoque: "))
+
+media_vendas = sum(vendas) / len(vendas)
+
+# total_vendas =sum(vendas)
+# maior_venda = max(vendas)
+# menor_venda = min(vendas)
+
 
 # Classifica a situação do estoque de acordo com as regras
 if estoque_atual == 0:
