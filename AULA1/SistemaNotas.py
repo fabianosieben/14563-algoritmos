@@ -5,16 +5,33 @@ print("|---Sistema de Notas escolares---|")
 print("-" * 34)
 
 alunos=[]
+alunos.append("fabiano")
+alunos.append("caio")
+alunos.append("joao")
+
+
 
 def cadastrar():
     aluno = input(" digite o nome do aluno :")
     alunos.append(aluno.upper()) # upper letras maiusculas 
 
 def listar ():
-    for i in range (len (alunos)):
-        print(f"{i+1}º - {alunos [i]}")
+    if len (alunos)==0:
+        print ("alunos não cadastrados")
+        return
+    else:
+        for i in range (len (alunos)):
+            print(f"{i+1} - {alunos [i]}")
 
-    print("\n")
+def ordenar ():
+    if len (alunos)==0: # se lista estiver vazia mostra msg
+        print ("alunos não cadastrados")
+        return
+    else:
+        alunos_order =alunos.copy()
+        alunos_order.sort() #ordena valores no vetor 
+        for i in range (len (alunos_order)):
+            print(f"{i+1} - {alunos_order [i]}")
 
 def editar():
     if len (alunos)==0:
@@ -30,6 +47,19 @@ def editar():
             alunos[indice-1] = aluno.upper()
         else:
             print("atualização cancelada !")
+
+def deletar():
+        listar()
+        indice = int(input("digite o numero do aluno:"))
+        print(f"sua escolha foi {alunos[indice-1]}")
+        confirma= int(input("deseja realmente atualizar o aluno ? \n1-sim \n2-não\ndigite aqui :"))
+        if confirma == 1:
+            alunos.remove(alunos [indice-1] )
+        else:
+            print("remover cancelada !")
+
+    
+
     
 
 while (True): # faz primeiro testa depois 
@@ -60,9 +90,16 @@ while (True): # faz primeiro testa depois
             editar()
         case 3:
             print("deletar")
+            deletar()
         case 4:
             print("exibir")
-            listar()
+            op_lista = int(input("digite \n1 para listar \n2 para listar ordenado crescente\ndigite aqui: "))
+            if op_lista == 1:
+                listar()
+            elif op_lista == 2:
+                ordenar()
+            else:
+                print("opção invalida!")
         case 9:
             print("sair")
 
