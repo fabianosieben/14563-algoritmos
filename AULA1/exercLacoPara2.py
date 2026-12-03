@@ -6,3 +6,5 @@
 # Nome e nota de cada aluno.
 # A média da turma.
 # Quantos alunos tiveram nota maior ou igual a 7.
+
+

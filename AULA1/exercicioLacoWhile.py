@@ -3,7 +3,33 @@
 #Criar algoritmo que leia um numero inteiro, enquanto este 
 # numero == impar leia novamente e só encerra quando o numero for Par.
 
-print("---leia um numero par ou impar---")
+
+print("---leitor numero par---")
+
+numero = int(input("Digite um número inteiro: "))
+
+
+while numero % 2 != 0:
+
+    print(f"Número {numero} é ímpar! Tente novamente.")
+    numero = int(input("Digite um número inteiro: "))
+
+else:
+    print(f"O numero {numero} é par. Encerrado. ")
+        
+   
+
+
+
+    
+
+
+
+
+
+
+
+
 
 
 #05 - exercLacoWhile2.py
