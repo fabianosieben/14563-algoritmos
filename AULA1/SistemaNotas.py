@@ -5,23 +5,45 @@ print("|---Sistema de Notas escolares---|")
 print("-" * 34)
 
 alunos=[]
-alunos.append("fabiano")
-alunos.append("caio")
-alunos.append("joao")
+alunos.append("FABIANO")
+alunos.append("CAIO")
+alunos.append("JOÃO")
 
-
+notas_alunos=[]
+notas_alunos.append([7,8,9])  
+notas_alunos.append([7,8,9]) 
+notas_alunos.append([7,8,9])
 
 def cadastrar():
     aluno = input(" digite o nome do aluno :")
-    alunos.append(aluno.upper()) # upper letras maiusculas 
+    if aluno.isalpha():
+        alunos.append(aluno.upper()) # upper letras maiusculas 
+        notas=[]
+        for i in range (3):
+            nota=float(input(f"digite a {i+1}ª nota :"))
+            notas.append(nota)
+        notas_alunos.append(notas)
+    else:
+        print("era esperado um numero !")
 
 def listar ():
     if len (alunos)==0:
         print ("alunos não cadastrados")
         return
     else:
-        for i in range (len (alunos)):
-            print(f"{i+1} - {alunos [i]}")
+        for i in range(len(alunos)):
+            print(f"{i+1}º - {alunos[i]}")
+            print(f"notas:{notas_alunos[i]}")
+            for j in range(3):
+                print(f"{j+1}ª nota: {notas_alunos[i][j]}")
+            media = sum(notas_alunos[i])/3
+            print(f"sua media foi: {media :.2f}")
+            if media >= 7:
+                print("situação aprovado ")
+            else:
+                print("situção : reprovado ")
+                
+
 
 def ordenar ():
     if len (alunos)==0: # se lista estiver vazia mostra msg
@@ -75,11 +97,6 @@ while (True): # faz primeiro testa depois
     except ValueError:
         print("erro: opção inválida")
         continue
-
-    if op_menu > 4 and op_menu < 9 or op_menu > 9 or op_menu < 1 :
-        print("erro: opção menu inválida")
-        continue
-
     
     match op_menu:
         case 1:
@@ -103,10 +120,15 @@ while (True): # faz primeiro testa depois
         case 9:
             print("sair")
 
+        case _:
+            print("opção invalida!")
+        
+    
+
     if op_menu != 9 : # teste repetição while
         continue
     else:
-        print("\napp encerrada pelo usuário\n")
+        print("\nApp encerrado pelo usuário.\n")
         break
 
 
